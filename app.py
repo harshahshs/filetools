@@ -11,6 +11,8 @@ def home():
     return render_template("index.html")
 
 @app.route("/google64e4465a113395a0.html")
+def google_verification():
+    return "google-site-verification: google64e4465a113395a0.html", 200, {"Content-Type": "text/html; charset=utf-8"}
 
 @app.route("/pdf-tools")
 def pdf_tools():
