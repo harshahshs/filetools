@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FILETOOLS - Online Tools</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header class="navbar">
+
+    <div class="logo">FILE<span>TOOLS</span></div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#tools" class="nav-button">Explore Tools</a>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tagline">YOUR EVERYDAY DIGITAL TOOLKIT</span>
+
+        <h1>Welcome to <span>FILETOOLS</span></h1>
+
+        <p>
+            Your simple online tools platform.
+            Compress, convert and manage your files
+            easily with fast and reliable online tools.
+        </p>
+
+        <a href="#tools" class="primary-button">
+            Explore All Tools →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- TOOLS SECTION -->
+<section class="tools-section" id="tools">
+
+    <div class="section-heading">
+
+        <span>OUR COLLECTION</span>
+
+        <h2>Explore Our Tools</h2>
+
+        <p>Everything you need, all in one place.</p>
+
+    </div>
+
+
+    <div class="tools-grid">
+
+
+        <!-- PDF TOOLS -->
+        <div class="tool-card">
+
+            <div class="tool-icon">📄</div>
+
+            <h3>PDF Tools</h3>
+
+            <p>Merge, split and manage your PDF documents.</p>
+
+            <a href="/pdf-tools">Explore Tool →</a>
+
+        </div>
+
+
+        <!-- IMAGE COMPRESSOR -->
+        <div class="tool-card">
+
+            <div class="tool-icon">🖼️</div>
+
+            <h3>Image Compressor</h3>
+
+            <p>Reduce image file sizes without unnecessary quality loss.</p>
+
+            <a href="/image-compressor">Explore Tool →</a>
+
+        </div>
+
+
+        <!-- IMAGE CONVERTER -->
+        <div class="tool-card">
+
+            <div class="tool-icon">🔄</div>
+
+            <h3>Image Converter</h3>
+
+            <p>Convert images between popular file formats.</p>
+
+            <a href="/image-converter">Explore Tool →</a>
+
+        </div>
+
+
+        <!-- WORD COUNTER -->
+        <div class="tool-card">
+
+            <div class="tool-icon">📝</div>
+
+            <h3>Word Counter</h3>
+
+            <p>Count words, characters and sentences instantly.</p>
+
+            <a href="/word-counter">Explore Tool →</a>
+
+        </div>
+
+
+        <!-- PASSWORD GENERATOR -->
+        <div class="tool-card">
+
+            <div class="tool-icon">🔐</div>
+
+            <h3>Password Generator</h3>
+
+            <p>Generate strong and secure passwords.</p>
+
+            <a href="/password-generator">Explore Tool →</a>
+
+        </div>
+
+
+        <!-- ZIP EXTRACTOR -->
+        <div class="tool-card">
+
+            <div class="tool-icon">📦</div>
+
+            <h3>ZIP Extractor</h3>
+
+            <p>Extract and manage ZIP archives easily.</p>
+
+            <a href="/zip-extractor">Explore Tool →</a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <h2>Why Choose FILETOOLS?</h2>
+
+    <p>
+        Simple, convenient and accessible online tools
+        designed to make your everyday digital tasks easier.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <h2>FILETOOLS</h2>
+
+    <p>Your simple online tools platform.</p>
+
+    <p>© 2026 FILETOOLS. All rights reserved.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

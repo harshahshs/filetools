@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Converter - FILETOOLS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">FILE<span>TOOLS</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/word-counter">Word Counter</a>
+        <a href="/case-converter">Case Converter</a>
+    </nav>
+</header>
+
+<main class="tools-section">
+    <div class="section-heading">
+        <span>FILETOOLS</span>
+        <h2>Online Case Converter</h2>
+        <p>Convert text between UPPERCASE, lowercase, Title Case, and Sentence case in one click.</p>
+    </div>
+
+    <div class="tool-card" style="max-width: 760px; margin: 0 auto;">
+        <textarea id="caseInput" rows="10" placeholder="Type or paste your text here..." style="width:100%; padding:15px; border:1px solid #dbe2ef; border-radius:10px; font-family:inherit; font-size:15px; resize:vertical; margin-bottom:18px;"></textarea>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <button type="button" class="nav-button case-btn" data-case="upper" style="border:none; cursor:pointer;">UPPERCASE</button>
+            <button type="button" class="nav-button case-btn" data-case="lower" style="border:none; cursor:pointer;">lowercase</button>
+            <button type="button" class="nav-button case-btn" data-case="title" style="border:none; cursor:pointer;">Title Case</button>
+            <button type="button" class="nav-button case-btn" data-case="sentence" style="border:none; cursor:pointer;">Sentence case</button>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="copyCaseButton" class="primary-button" style="border:none; cursor:pointer;">Copy Text</button>
+            <button type="button" id="clearCaseButton" style="background:#e2e8f0; color:#172033; border:none; padding:12px 20px; border-radius:8px; font-weight:600; cursor:pointer;">Clear</button>
+        </div>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

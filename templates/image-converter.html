@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Converter - FILETOOLS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .converter-card {
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .field-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #172033;
+            font-size: 14px;
+        }
+        .field-input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #dbe2ef;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 16px;
+            background: #ffffff;
+        }
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        @media (max-width: 720px) {
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .stats-box {
+            background: #f8faff;
+            border: 1px solid #e8ecf5;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            font-size: 14px;
+        }
+        @media (max-width: 640px) {
+            .stats-box {
+                grid-template-columns: 1fr;
+            }
+        }
+        .preview-box {
+            border: 1px solid #e8ecf5;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            background: #ffffff;
+            margin-bottom: 20px;
+        }
+        .preview-box img {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        .concepts-box {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid #e8ecf5;
+        }
+        .concepts-box h3 {
+            margin: 0 0 12px;
+            font-size: 17px;
+            color: #172033;
+        }
+        .concept-item {
+            background: #f8faff;
+            border: 1px solid #e8ecf5;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .concept-item strong {
+            display: block;
+            color: #172033;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .concept-item p {
+            margin: 0;
+            color: #475569;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">FILE<span>TOOLS</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#tools">Tools</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+    <a href="/#tools" class="nav-button">Explore Tools</a>
+</header>
+
+<main class="tools-section">
+    <div class="section-heading">
+        <span>IMAGE CONVERTER</span>
+        <h2>Image Format Converter</h2>
+        <p>Convert images between PNG, JPEG, and WebP with quality and background color options.</p>
+    </div>
+
+    <div class="tool-card converter-card">
+        <label for="convertImageInput" class="field-label">Select an Image File</label>
+        <input type="file" id="convertImageInput" accept="image/*" class="field-input">
+
+        <div class="controls-grid">
+            <div>
+                <label for="targetFormat" class="field-label">Convert To</label>
+                <select id="targetFormat" class="field-input">
+                    <option value="image/png" data-ext="png">PNG (.png)</option>
+                    <option value="image/jpeg" data-ext="jpg">JPEG (.jpg)</option>
+                    <option value="image/webp" data-ext="webp">WebP (.webp)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="convertQualityRange" class="field-label">
+                    Quality (JPG/WebP): <span id="convertQualityVal">92</span>%
+                </label>
+                <input type="range" id="convertQualityRange" min="10" max="100" value="92" class="field-input" style="padding: 6px 0; border: none; background: transparent;">
+            </div>
+
+            <div>
+                <label for="bgFillColor" class="field-label">JPEG Background Fill</label>
+                <input type="color" id="bgFillColor" value="#ffffff" class="field-input" style="height: 44px; padding: 4px 8px;">
+            </div>
+        </div>
+
+        <div class="stats-box">
+            <div>Source Size: <strong id="convertSourceSize">-</strong></div>
+            <div>Converted Size: <strong id="convertOutputSize">-</strong></div>
+            <div>Dimensions: <strong id="convertDimensions">-</strong></div>
+        </div>
+
+        <div id="convertPreviewBox" class="preview-box" style="display: none;">
+            <strong>Converted Preview</strong>
+            <br>
+            <img id="convertPreviewImg" alt="Converted image preview">
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="button" id="convertImageBtn" class="primary-button" style="border: none; cursor: pointer;">Convert Image</button>
+            <a id="downloadConvertedLink" class="nav-button" style="display: none;">Download Converted</a>
+        </div>
+
+        <p id="convertStatus" style="margin-top: 14px; font-size: 13px; font-weight: 600; color: #64748b;"></p>
+
+        <div class="concepts-box">
+            <h3>Image Conversion Concepts</h3>
+            <div class="concept-item">
+                <strong>Transcoding &amp; Format Trade-Offs</strong>
+                <p>Converting decodes pixel data and re-encodes into the target format: PNG preserves lossless crispness and alpha transparency, JPEG suits photos with compact files, and WebP balances web size and quality.</p>
+            </div>
+            <div class="concept-item">
+                <strong>Alpha Channel &amp; Background Fill</strong>
+                <p>JPEG has no transparency channel, so transparent pixels are composited onto your chosen background fill color (defaulting to white) during conversion.</p>
+            </div>
+            <div class="concept-item">
+                <strong>Client-Side Canvas &amp; Server-Side Pillow</strong>
+                <p>Browser canvas converts images locally with instant previews, while Flask routes with Pillow can handle server-side batch or specialized format pipelines.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer id="contact">
+    <h2>FILETOOLS</h2>
+    <p>Your simple online tools platform.</p>
+    <p>© 2026 FILETOOLS. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

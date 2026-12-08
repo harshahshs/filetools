@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Tools Suite - FILETOOLS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .pdf-suite-card {
+            max-width: 880px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .pdf-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #e8ecf5;
+            padding-bottom: 14px;
+        }
+        .pdf-tab-btn {
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: 1px solid #dbe2ef;
+            background: #f8faff;
+            color: #172033;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .pdf-tab-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .pdf-panel {
+            display: none;
+        }
+        .pdf-panel.active {
+            display: block;
+        }
+        .field-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #172033;
+            font-size: 14px;
+        }
+        .field-input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #dbe2ef;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 16px;
+            background: #ffffff;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        @media (max-width: 640px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .info-strip {
+            background: #f8faff;
+            border: 1px solid #e8ecf5;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .concept-item {
+            background: #f8faff;
+            border: 1px solid #e8ecf5;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+        .concept-item h4 {
+            margin: 0 0 6px;
+            color: #172033;
+            font-size: 15px;
+        }
+        .concept-item p {
+            margin: 0;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">FILE<span>TOOLS</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#tools">Tools</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+    <a href="/#tools" class="nav-button">Explore Tools</a>
+</header>
+
+<main class="tools-section">
+    <div class="section-heading">
+        <span>PDF SUITE</span>
+        <h2>All-in-One PDF Tools</h2>
+        <p>Extract text, convert images to PDF, merge, split, rotate, and password-protect PDFs.</p>
+    </div>
+
+    <div class="tool-card pdf-suite-card">
+        <div class="pdf-tabs">
+            <button type="button" class="pdf-tab-btn active" data-tab="tab-extract">PDF to Word / TXT</button>
+            <button type="button" class="pdf-tab-btn" data-tab="tab-img2pdf">Images to PDF</button>
+            <button type="button" class="pdf-tab-btn" data-tab="tab-merge">Merge PDF</button>
+            <button type="button" class="pdf-tab-btn" data-tab="tab-split">Split PDF</button>
+            <button type="button" class="pdf-tab-btn" data-tab="tab-rotate">Rotate PDF</button>
+            <button type="button" class="pdf-tab-btn" data-tab="tab-protect">Protect PDF</button>
+            <button type="button" class="pdf-tab-btn" data-tab="tab-concepts">PDF Concepts</button>
+        </div>
+
+        <!-- 1. PDF to Word / TXT & Inspector -->
+        <div id="tab-extract" class="pdf-panel active">
+            <label for="pdfFileInput" class="field-label">Select PDF File</label>
+            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" class="field-input">
+
+            <div class="info-strip">
+                <div>File: <strong id="pdfFileName">-</strong></div>
+                <div>Size: <strong id="pdfFileSize">-</strong></div>
+                <div>Pages: <strong id="pdfPageCount">-</strong></div>
+            </div>
+
+            <label for="pdfExtractedText" class="field-label">Extracted Text</label>
+            <textarea id="pdfExtractedText" rows="8" class="field-input" placeholder="Extracted PDF text will appear here..."></textarea>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" id="extractPdfBtn" class="primary-button" style="border: none; cursor: pointer;">Extract Text</button>
+                <button type="button" id="downloadDocBtn" class="nav-button" style="display: none; border: none; cursor: pointer;">Download .DOC</button>
+                <button type="button" id="downloadTxtBtn" class="nav-button" style="display: none; border: none; cursor: pointer;">Download .TXT</button>
+            </div>
+        </div>
+
+        <!-- 2. Images to PDF -->
+        <div id="tab-img2pdf" class="pdf-panel">
+            <label for="imgToPdfInput" class="field-label">Select One or More Images</label>
+            <input type="file" id="imgToPdfInput" accept="image/*" multiple class="field-input">
+            <button type="button" id="convertImgToPdfBtn" class="primary-button" style="border: none; cursor: pointer;">Create PDF</button>
+        </div>
+
+        <!-- 3. Merge PDF -->
+        <div id="tab-merge" class="pdf-panel">
+            <label for="mergePdfInput" class="field-label">Select 2 or More PDFs to Merge</label>
+            <input type="file" id="mergePdfInput" accept="application/pdf,.pdf" multiple class="field-input">
+            <button type="button" id="mergePdfBtn" class="primary-button" style="border: none; cursor: pointer;">Merge PDFs</button>
+        </div>
+
+        <!-- 4. Split PDF -->
+        <div id="tab-split" class="pdf-panel">
+            <label for="splitPdfInput" class="field-label">Select PDF File</label>
+            <input type="file" id="splitPdfInput" accept="application/pdf,.pdf" class="field-input">
+
+            <div class="grid-2">
+                <div>
+                    <label for="splitStartPage" class="field-label">Start Page</label>
+                    <input type="number" id="splitStartPage" min="1" value="1" class="field-input">
+                </div>
+                <div>
+                    <label for="splitEndPage" class="field-label">End Page</label>
+                    <input type="number" id="splitEndPage" min="1" value="1" class="field-input">
+                </div>
+            </div>
+
+            <button type="button" id="splitPdfBtn" class="primary-button" style="border: none; cursor: pointer;">Extract Page Range</button>
+        </div>
+
+        <!-- 5. Rotate PDF -->
+        <div id="tab-rotate" class="pdf-panel">
+            <label for="rotatePdfInput" class="field-label">Select PDF File</label>
+            <input type="file" id="rotatePdfInput" accept="application/pdf,.pdf" class="field-input">
+
+            <label for="rotateAngle" class="field-label">Rotation Angle</label>
+            <select id="rotateAngle" class="field-input">
+                <option value="90">90° Clockwise</option>
+                <option value="180">180°</option>
+                <option value="270">270° Clockwise (90° Counter-Clockwise)</option>
+            </select>
+
+            <button type="button" id="rotatePdfBtn" class="primary-button" style="border: none; cursor: pointer;">Rotate PDF</button>
+        </div>
+
+        <!-- 6. Protect PDF -->
+        <div id="tab-protect" class="pdf-panel">
+            <label for="protectPdfInput" class="field-label">Select PDF File</label>
+            <input type="file" id="protectPdfInput" accept="application/pdf,.pdf" class="field-input">
+
+            <label for="protectPassword" class="field-label">Set Password</label>
+            <input type="password" id="protectPassword" placeholder="Enter password to encrypt PDF" class="field-input">
+
+            <button type="button" id="protectPdfBtn" class="primary-button" style="border: none; cursor: pointer;">Protect PDF</button>
+        </div>
+
+        <!-- 7. PDF Concepts -->
+        <div id="tab-concepts" class="pdf-panel">
+            <div class="concept-item">
+                <h4>Reader vs. Writer Pipeline</h4>
+                <p><code>PdfReader</code> parses pages, metadata, and text streams, while <code>PdfWriter</code> constructs a new output PDF from selected, ordered, rotated, or encrypted pages.</p>
+            </div>
+            <div class="concept-item">
+                <h4>Vector Text vs. Scanned Pages</h4>
+                <p>Digital PDFs store selectable text streams that extract directly, whereas scanned PDFs store page images and return little or no text without OCR.</p>
+            </div>
+            <div class="concept-item">
+                <h4>Merge &amp; Split (1-Based Page Ranges)</h4>
+                <p>Merging appends pages sequentially across files; splitting maps 1-based user page numbers to 0-based indices and safely bounds them to the total page count.</p>
+            </div>
+            <div class="concept-item">
+                <h4>Rotate, Encrypt &amp; Images-to-PDF</h4>
+                <p>Rotation adjusts page orientation angles, encryption applies password protection via <code>PdfWriter.encrypt()</code>, and Images-to-PDF normalizes images to <code>RGB</code> before saving a multi-page PDF.</p>
+            </div>
+        </div>
+
+        <p id="pdfSuiteStatus" style="margin-top: 16px; font-size: 13px; font-weight: 600; color: #2563eb;"></p>
+    </div>
+</main>
+
+<footer id="contact">
+    <h2>FILETOOLS</h2>
+    <p>Your simple online tools platform.</p>
+    <p>© 2026 FILETOOLS. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

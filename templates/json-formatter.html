@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter - FILETOOLS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">FILE<span>TOOLS</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/word-counter">Word Counter</a>
+        <a href="/json-formatter">JSON Formatter</a>
+    </nav>
+</header>
+
+<main class="tools-section">
+    <div class="section-heading">
+        <span>FILETOOLS</span>
+        <h2>JSON Formatter &amp; Validator</h2>
+        <p>Beautify, minify, and validate JSON data cleanly.</p>
+    </div>
+
+    <div class="tool-card" style="max-width: 800px; margin: 0 auto;">
+        <textarea id="jsonInput" rows="12" placeholder='{"tool": "FILETOOLS", "status": "ready"}' style="width:100%; padding:15px; border:1px solid #dbe2ef; border-radius:10px; font-family:monospace; font-size:14px; resize:vertical; margin-bottom:18px;"></textarea>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <button type="button" id="formatJsonButton" class="primary-button" style="border:none; cursor:pointer;">Format (2 Spaces)</button>
+            <button type="button" id="minifyJsonButton" class="nav-button" style="border:none; cursor:pointer;">Minify</button>
+            <button type="button" id="clearJsonButton" style="background:#e2e8f0; color:#172033; border:none; padding:12px 20px; border-radius:8px; font-weight:600; cursor:pointer;">Clear</button>
+        </div>
+
+        <p id="jsonStatus" style="font-size:13px; font-weight:600; color:#64748b;"></p>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

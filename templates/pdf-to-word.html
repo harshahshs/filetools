@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Word - FILETOOLS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">FILE<span>TOOLS</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/word-counter">Word Counter</a>
+        <a href="/pdf-to-word">PDF to Word</a>
+    </nav>
+</header>
+
+<main class="tools-section">
+    <div class="section-heading">
+        <span>FILETOOLS</span>
+        <h2>PDF to Word Converter</h2>
+        <p>Extract readable text from PDF files and download it as an editable document.</p>
+    </div>
+
+    <div class="tool-card" style="max-width: 720px; margin: 0 auto;">
+        <label for="pdfInput" style="display:block; font-weight:600; margin-bottom:10px;">Select a PDF File</label>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" style="width:100%; margin-bottom:18px;">
+
+        <textarea id="pdfOutputText" rows="10" placeholder="Extracted text will appear here so you can review or edit before downloading..." style="width:100%; padding:15px; border:1px solid #dbe2ef; border-radius:10px; font-family:inherit; font-size:14px; resize:vertical; margin-bottom:18px;"></textarea>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="convertPdfButton" type="button" class="primary-button" style="border:none; cursor:pointer;">Extract &amp; Prepare Doc</button>
+            <button id="downloadDocButton" type="button" class="nav-button" style="border:none; cursor:pointer; display:none;">Download .DOC</button>
+        </div>
+
+        <p id="pdfStatus" style="margin-top:14px; font-size:13px; color:#64748b;"></p>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
