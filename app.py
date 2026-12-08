@@ -10,6 +10,7 @@ app = Flask(__name__)
 def home():
     return render_template("index.html")
 
+@app.route("/google64e4465a113395a0.html")
 
 @app.route("/pdf-tools")
 def pdf_tools():
