@@ -13,7 +13,61 @@ def home():
 @app.route("/google64e4465a113395a0.html")
 def google_verification():
     return "google-site-verification: google64e4465a113395a0.html", 200, {"Content-Type": "text/html; charset=utf-8"}
+# --- GOOGLE SEO ROBOTS.TXT ---
 
+@app.route("/robots.txt")
+def robots():
+    content = """User-agent: *
+Allow: /
+
+Sitemap: https://filetools-8azs.onrender.com/sitemap.xml
+"""
+    return Response(content, mimetype="text/plain")
+    # --- GOOGLE SEO SITEMAP.XML ---
+
+@app.route("/sitemap.xml")
+def sitemap():
+    content = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/</loc>
+        <priority>1.0</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/pdf-tools</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/image-compressor</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/image-converter</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/word-counter</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/password-generator</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/zip-extractor</loc>
+        <priority>0.8</priority>
+    </url>
+
+</urlset>
+"""
+    return Response(content, mimetype="application/xml")
 @app.route("/pdf-tools")
 def pdf_tools():
     return render_template("pdf-tools.html")
