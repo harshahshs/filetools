@@ -1,5 +1,5 @@
 import io
-from flask import Flask, render_template, request, send_file, jsonify
+from flask import Flask, render_template, request, send_file, jsonify, Response
 from pypdf import PdfReader, PdfWriter
 from PIL import Image
 
