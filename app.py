@@ -102,6 +102,9 @@ def password_generator():
 def zip_extractor():
     return render_template("zip-extractor.html")
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
 def _to_rgb_with_bg(img: Image.Image, bg_color=(255, 255, 255)) -> Image.Image:
     if img.mode in ("RGBA", "LA", "P"):
