@@ -34,6 +34,7 @@ body {
     font-weight: 800;
     letter-spacing: 0.5px;
     color: #172033;
+    white-space: nowrap;
 }
 
 .logo span {
@@ -52,6 +53,7 @@ body {
     font-weight: 500;
     font-size: 14px;
     transition: color 0.2s ease;
+    white-space: nowrap;
 }
 
 .navbar nav a:hover {
@@ -67,6 +69,7 @@ body {
     font-weight: 600;
     font-size: 13.5px;
     transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
 }
 
 .nav-button:hover {
@@ -265,4 +268,37 @@ footer h2 {
 footer p {
     font-size: 13.5px;
     margin-top: 4px;
+}
+
+/* Mobile Navbar Fix */
+@media (max-width: 700px) {
+    .navbar {
+        padding: 12px 4%;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .navbar nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar nav a {
+        font-size: 12.5px;
+    }
+
+    .nav-button {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
 }
