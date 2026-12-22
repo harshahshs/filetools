@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions - FILETOOLS</title>
+  <meta name="description" content="Terms and Conditions for using FILETOOLS online utilities." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <style>
+    .ft-page-body { font-family: 'Poppins', sans-serif; background: #ffffff; color: #1e293b; margin: 0; line-height: 1.7; }
+    .ft-container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .ft-header { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
+    .ft-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 16px; flex-wrap: nowrap; }
+    .ft-brand { font-size: 1.35rem; font-weight: 700; color: #2563eb; text-decoration: none; white-space: nowrap; }
+    .ft-nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .ft-nav-links::-webkit-scrollbar { display: none; }
+    .ft-nav-links a { color: #334155; text-decoration: none; font-size: 0.95rem; font-weight: 500; white-space: nowrap; }
+    .ft-nav-links a:hover, .ft-nav-links a.active { color: #2563eb; }
+    .ft-nav-cta { background: #2563eb; color: #ffffff !important; padding: 9px 16px; border-radius: 8px; font-weight: 600; white-space: nowrap; }
+    .ft-hero { background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); padding: 56px 0 48px; text-align: center; border-bottom: 1px solid #e0e7ff; }
+    .ft-badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 0.85rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
+    .ft-hero h1 { font-size: 2.2rem; font-weight: 700; color: #0f172a; margin: 0 0 10px; }
+    .ft-hero p { max-width: 680px; margin: 0 auto; color: #475569; }
+    .ft-section { padding: 52px 0; }
+    .ft-doc-card { max-width: 880px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 36px; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.04); }
+    .ft-doc-card h2 { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 28px 0 10px; }
+    .ft-doc-card h2:first-child { margin-top: 0; }
+    .ft-doc-card p, .ft-doc-card ul { color: #475569; margin: 0 0 14px; }
+    .ft-doc-card ul { padding-left: 20px; }
+    .ft-footer { background: #0f172a; color: #cbd5e1; padding: 40px 0 24px; }
+    .ft-footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #1e293b; }
+    .ft-footer-brand { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin: 0 0 4px; }
+    .ft-footer-tagline { font-size: 0.88rem; color: #94a3b8; margin: 0; }
+    .ft-footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .ft-footer-links a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+    .ft-footer-links a:hover { color: #60a5fa; }
+    .ft-footer-copy { text-align: center; font-size: 0.85rem; color: #94a3b8; margin-top: 20px; }
+    @media (max-width: 600px) {
+      .ft-hero h1 { font-size: 1.8rem; }
+      .ft-doc-card { padding: 24px 20px; }
+      .ft-nav-links { gap: 12px; }
+      .ft-nav-links a, .ft-nav-cta { font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body class="ft-page-body">
+
+  <header class="ft-header">
+    <div class="ft-container ft-nav">
+      <a href="{{ url_for('index') }}" class="ft-brand">FILETOOLS</a>
+      <nav class="ft-nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('index') }}#tools">Tools</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('index') }}#tools" class="ft-nav-cta">Explore Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="ft-hero">
+    <div class="ft-container">
+      <span class="ft-badge">Acceptable Use</span>
+      <h1>Terms &amp; Conditions</h1>
+      <p>Rules for accessing and using FILETOOLS and its existing online tools.</p>
+    </div>
+  </section>
+
+  <section class="ft-section">
+    <div class="ft-container">
+      <article class="ft-doc-card">
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          By accessing FILETOOLS, you agree to follow these Terms &amp; Conditions and all applicable laws.
+        </p>
+
+        <h2>2. Permitted Use</h2>
+        <ul>
+          <li>Use PDF Tools, Image Compressor, Image Converter, Word Counter, Password Generator, and ZIP Extractor only for lawful tasks.</li>
+          <li>Only process files and archives that you own or have permission to modify.</li>
+        </ul>
+
+        <h2>3. Prohibited Conduct</h2>
+        <ul>
+          <li>Uploading malware, exploit payloads, or abusive automated traffic.</li>
+          <li>Attempting to bypass rate limits, disrupt hosting infrastructure, or scrape protected endpoints.</li>
+        </ul>
+
+        <h2>4. Availability &amp; Updates</h2>
+        <p>
+          We may update, suspend, or modify features, file size limits, or routes at any time without
+          prior notice.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="ft-footer">
+    <div class="ft-container">
+      <div class="ft-footer-inner">
+        <div>
+          <p class="ft-footer-brand">FILETOOLS</p>
+          <p class="ft-footer-tagline">Your Everyday Digital Toolkit</p>
+        </div>
+        <div class="ft-footer-links">
+          <a href="{{ url_for('about') }}">About Us</a>
+          <a href="{{ url_for('contact') }}">Contact Us</a>
+          <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+          <a href="{{ url_for('terms') }}">Terms &amp; Conditions</a>
+          <a href="{{ url_for('disclaimer') }}">Disclaimer</a>
+        </div>
+      </div>
+      <p class="ft-footer-copy">&copy; 2026 FILETOOLS. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
