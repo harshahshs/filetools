@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - FILETOOLS</title>
+  <meta name="description" content="Learn about FILETOOLS — Your Everyday Digital Toolkit with six free, simple online tools for PDFs, images, text, passwords, and ZIP files." />
+
+  <!-- Poppins Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Existing Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <!-- Page-scoped styles so your existing style.css stays untouched -->
+  <style>
+    .ft-page-body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+
+    .ft-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    .ft-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .ft-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ft-brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .ft-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .ft-nav-links a {
+      color: #334155;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .ft-nav-links a:hover,
+    .ft-nav-links a.active {
+      color: #2563eb;
+    }
+
+    .ft-nav-cta {
+      background: #2563eb;
+      color: #ffffff !important;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .ft-nav-cta:hover {
+      background: #1d4ed8;
+    }
+
+    /* Hero */
+    .ft-hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      padding: 64px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid #e0e7ff;
+    }
+
+    .ft-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .ft-hero h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 12px;
+    }
+
+    .ft-hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #475569;
+    }
+
+    /* Sections */
+    .ft-section {
+      padding: 56px 0;
+    }
+
+    .ft-section-alt {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ft-section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 12px;
+    }
+
+    .ft-section-subtitle {
+      color: #475569;
+      margin: 0 0 32px;
+      max-width: 720px;
+    }
+
+    /* Two-column Mission Grid */
+    .ft-mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .ft-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.04);
+    }
+
+    .ft-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin: 0 0 10px;
+    }
+
+    .ft-card p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.96rem;
+    }
+
+    /* Tools Grid */
+    .ft-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .ft-tool-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ft-tool-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+    }
+
+    .ft-tool-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+
+    .ft-tool-card p {
+      font-size: 0.92rem;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* Footer */
+    .ft-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 40px 0 24px;
+    }
+
+    .ft-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .ft-footer-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 4px;
+    }
+
+    .ft-footer-tagline {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .ft-footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ft-footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .ft-footer-links a:hover {
+      color: #60a5fa;
+    }
+
+    .ft-footer-copy {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 20px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      .ft-tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ft-mission-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ft-hero h1 {
+        font-size: 1.8rem;
+      }
+      .ft-tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .ft-nav-links {
+        gap: 14px;
+      }
+      .ft-section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body class="ft-page-body">
+
+  <!-- Navigation -->
+  <header class="ft-header">
+    <div class="ft-container ft-nav">
+      <a href="{{ url_for('index') }}" class="ft-brand">FILETOOLS</a>
+      <nav class="ft-nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('index') }}#tools">Tools</a>
+        <a href="{{ url_for('about') }}" class="active">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('index') }}#tools" class="ft-nav-cta">Explore Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="ft-hero">
+    <div class="ft-container">
+      <span class="ft-badge">Your Everyday Digital Toolkit</span>
+      <h1>About FILETOOLS</h1>
+      <p>
+        FILETOOLS is your simple online tools platform built to make everyday file management,
+        image editing, text counting, and security tasks fast, clean, and accessible from any device.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission & Purpose -->
+  <section class="ft-section">
+    <div class="ft-container">
+      <h2 class="ft-section-title">Our Mission & Purpose</h2>
+      <p class="ft-section-subtitle">
+        We created FILETOOLS so you do not need to install heavy software or jump between cluttered
+        websites just to complete everyday digital tasks.
+      </p>
+
+      <div class="ft-mission-grid">
+        <div class="ft-card">
+          <h3>Simple & Fast</h3>
+          <p>
+            Every utility on FILETOOLS is designed with a clean interface so you can upload,
+            process, and download your results in just a few clicks.
+          </p>
+        </div>
+        <div class="ft-card">
+          <h3>Accessible Anywhere</h3>
+          <p>
+            Whether you are on a laptop, tablet, or smartphone, FILETOOLS works right inside your
+            web browser with a responsive, mobile-friendly layout.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Six Existing Tools -->
+  <section class="ft-section ft-section-alt">
+    <div class="ft-container">
+      <h2 class="ft-section-title">Our Six Online Tools</h2>
+      <p class="ft-section-subtitle">
+        All of our core utilities live in one place under FILETOOLS to cover your daily workflow.
+      </p>
+
+      <div class="ft-tools-grid">
+        <div class="ft-tool-card">
+          <h3>PDF Tools</h3>
+          <p>Manage and work with your PDF documents quickly without needing desktop software.</p>
+        </div>
+
+        <div class="ft-tool-card">
+          <h3>Image Compressor</h3>
+          <p>Reduce image file sizes for faster uploads, sharing, and web use while keeping good visual quality.</p>
+        </div>
+
+        <div class="ft-tool-card">
+          <h3>Image Converter</h3>
+          <p>Convert images smoothly between popular formats to match your project or platform requirements.</p>
+        </div>
+
+        <div class="ft-tool-card">
+          <h3>Word Counter</h3>
+          <p>Count words and characters instantly for assignments, articles, captions, and documents.</p>
+        </div>
+
+        <div class="ft-tool-card">
+          <h3>Password Generator</h3>
+          <p>Create strong, random passwords in seconds to help protect your online accounts.</p>
+        </div>
+
+        <div class="ft-tool-card">
+          <h3>ZIP Extractor</h3>
+          <p>Extract and access files inside ZIP archives directly from your browser with ease.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ft-footer">
+    <div class="ft-container">
+      <div class="ft-footer-inner">
+        <div>
+          <p class="ft-footer-brand">FILETOOLS</p>
+          <p class="ft-footer-tagline">Your Everyday Digital Toolkit</p>
+        </div>
+        <div class="ft-footer-links">
+          <a href="{{ url_for('about') }}">About Us</a>
+          <a href="{{ url_for('contact') }}">Contact Us</a>
+          <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+          <a href="{{ url_for('terms') }}">Terms & Conditions</a>
+          <a href="{{ url_for('disclaimer') }}">Disclaimer</a>
+        </div>
+      </div>
+      <p class="ft-footer-copy">&copy; 2026 FILETOOLS. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
