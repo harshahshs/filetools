@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - FILETOOLS</title>
+  <meta name="description" content="Contact FILETOOLS for support, feedback, bug reports, or general enquiries." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <style>
+    .ft-page-body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+
+    .ft-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .ft-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .ft-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .ft-brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .ft-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .ft-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ft-nav-links a {
+      color: #334155;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .ft-nav-links a:hover,
+    .ft-nav-links a.active {
+      color: #2563eb;
+    }
+
+    .ft-nav-cta {
+      background: #2563eb;
+      color: #ffffff !important;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ft-hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      padding: 60px 0 52px;
+      text-align: center;
+      border-bottom: 1px solid #e0e7ff;
+    }
+
+    .ft-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .ft-hero h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 10px;
+    }
+
+    .ft-hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: #475569;
+    }
+
+    .ft-section {
+      padding: 56px 0;
+    }
+
+    .ft-contact-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .ft-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.04);
+    }
+
+    .ft-card h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 16px;
+    }
+
+    .ft-form-group {
+      margin-bottom: 18px;
+    }
+
+    .ft-form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .ft-form-group input,
+    .ft-form-group select,
+    .ft-form-group textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+
+    .ft-form-group input:focus,
+    .ft-form-group select:focus,
+    .ft-form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .ft-submit-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ft-submit-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .ft-alert {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .ft-info-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ft-info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ft-info-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .ft-info-value {
+      font-size: 0.95rem;
+      color: #334155;
+      margin: 0;
+    }
+
+    .ft-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 40px 0 24px;
+    }
+
+    .ft-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .ft-footer-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 4px;
+    }
+
+    .ft-footer-tagline {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .ft-footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ft-footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .ft-footer-links a:hover {
+      color: #60a5fa;
+    }
+
+    .ft-footer-copy {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .ft-contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ft-hero h1 {
+        font-size: 1.8rem;
+      }
+      .ft-nav-links {
+        gap: 12px;
+      }
+      .ft-nav-links a,
+      .ft-nav-cta {
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body class="ft-page-body">
+
+  <header class="ft-header">
+    <div class="ft-container ft-nav">
+      <a href="{{ url_for('index') }}" class="ft-brand">FILETOOLS</a>
+      <nav class="ft-nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('index') }}#tools">Tools</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}" class="active">Contact</a>
+        <a href="{{ url_for('index') }}#tools" class="ft-nav-cta">Explore Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="ft-hero">
+    <div class="ft-container">
+      <span class="ft-badge">Support & Enquiries</span>
+      <h1>Contact FILETOOLS</h1>
+      <p>
+        Have a question about our tools, spotted an issue with a conversion, or want to share
+        feedback? Send us a message below.
+      </p>
+    </div>
+  </section>
+
+  <section class="ft-section">
+    <div class="ft-container ft-contact-grid">
+      <div class="ft-card">
+        <h2>Send a Message</h2>
+
+        {% if submitted %}
+          <div class="ft-alert">
+            Thanks for reaching out. Your message has been received and we will review it soon.
+          </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('contact') }}">
+          <div class="ft-form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your name" />
+          </div>
+
+          <div class="ft-form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="ft-form-group">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="Tool Support">Tool Support</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+
+          <div class="ft-form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Describe your question or issue..."></textarea>
+          </div>
+
+          <button type="submit" class="ft-submit-btn">Send Message</button>
+        </form>
+      </div>
+
+      <aside class="ft-card">
+        <h2>Support Details</h2>
+        <div class="ft-info-item">
+          <div class="ft-info-label">Platform</div>
+          <p class="ft-info-value">FILETOOLS — Your Everyday Digital Toolkit</p>
+        </div>
+        <div class="ft-info-item">
+          <div class="ft-info-label">Location</div>
+          <p class="ft-info-value">Mandya, Karnataka, India</p>
+        </div>
+        <div class="ft-info-item">
+          <div class="ft-info-label">What to Include</div>
+          <p class="ft-info-value">
+            Mention the tool name (for example, PDF Tools, Image Compressor, or ZIP Extractor),
+            file type, and browser if reporting a glitch.
+          </p>
+        </div>
+        <div class="ft-info-item">
+          <div class="ft-info-label">Privacy Note</div>
+          <p class="ft-info-value">
+            Avoid pasting passwords, private API keys, or sensitive personal documents into support messages.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="ft-footer">
+    <div class="ft-container">
+      <div class="ft-footer-inner">
+        <div>
+          <p class="ft-footer-brand">FILETOOLS</p>
+          <p class="ft-footer-tagline">Your Everyday Digital Toolkit</p>
+        </div>
+        <div class="ft-footer-links">
+          <a href="{{ url_for('about') }}">About Us</a>
+          <a href="{{ url_for('contact') }}">Contact Us</a>
+          <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+          <a href="{{ url_for('terms') }}">Terms & Conditions</a>
+          <a href="{{ url_for('disclaimer') }}">Disclaimer</a>
+        </div>
+      </div>
+      <p class="ft-footer-copy">&copy; 2026 FILETOOLS. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
