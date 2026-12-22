@@ -70,6 +70,31 @@ def sitemap():
         <priority>0.8</priority>
     </url>
 
+    <url>
+        <loc>https://filetools-8azs.onrender.com/about</loc>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/contact</loc>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/privacy</loc>
+        <priority>0.5</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/terms</loc>
+        <priority>0.5</priority>
+    </url>
+
+    <url>
+        <loc>https://filetools-8azs.onrender.com/disclaimer</loc>
+        <priority>0.5</priority>
+    </url>
+
 </urlset>
 """
     return Response(content, mimetype="application/xml")
@@ -105,6 +130,34 @@ def zip_extractor():
 @app.route("/about")
 def about():
     return render_template("about.html")
+
+
+@app.route("/contact", methods=["GET", "POST"])
+def contact():
+    submitted = False
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        topic = request.form.get("topic", "").strip()
+        message = request.form.get("message", "").strip()
+        if name and email and message:
+            submitted = True
+    return render_template("contact.html", submitted=submitted)
+
+
+@app.route("/privacy")
+def privacy():
+    return render_template("privacy.html")
+
+
+@app.route("/terms")
+def terms():
+    return render_template("terms.html")
+
+
+@app.route("/disclaimer")
+def disclaimer():
+    return render_template("disclaimer.html")
 
 def _to_rgb_with_bg(img: Image.Image, bg_color=(255, 255, 255)) -> Image.Image:
     if img.mode in ("RGBA", "LA", "P"):
