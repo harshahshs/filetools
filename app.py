@@ -15,6 +15,11 @@ def google_verification():
     return "google-site-verification: google64e4465a113395a0.html", 200, {"Content-Type": "text/html; charset=utf-8"}
 # --- GOOGLE SEO ROBOTS.TXT ---
 
+@app.route("/ads.txt")
+def ads_txt():
+    return "google.com, pub-9174282927257853, DIRECT, f08c47fec0942fa0\n", 200, {"Content-Type": "text/plain; charset=utf-8"}
+    
+
 @app.route("/robots.txt")
 def robots():
     content = """User-agent: *
